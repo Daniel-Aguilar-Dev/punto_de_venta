@@ -1,0 +1,1 @@
+package mx.edu.utez.service_punto_de_venta.inventario.repository;import mx.edu.utez.service_punto_de_venta.inventario.entity.EntradaMercancia;import org.springframework.data.jpa.repository.JpaRepository;public interface EntradaRepository extends JpaRepository<EntradaMercancia,Long>{}

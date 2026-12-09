@@ -1,0 +1,1 @@
+package mx.edu.utez.service_punto_de_venta.envases.repository;import mx.edu.utez.service_punto_de_venta.envases.entity.DetallePrestamoEnvase;import org.springframework.data.jpa.repository.JpaRepository;import java.util.List;public interface DetallePrestamoRepository extends JpaRepository<DetallePrestamoEnvase,Long>{List<DetallePrestamoEnvase> findByPrestamoId(Long id);}

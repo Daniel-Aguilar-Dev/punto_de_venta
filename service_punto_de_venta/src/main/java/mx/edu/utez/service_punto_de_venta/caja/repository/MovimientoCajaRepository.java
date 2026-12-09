@@ -1,0 +1,1 @@
+package mx.edu.utez.service_punto_de_venta.caja.repository;import mx.edu.utez.service_punto_de_venta.caja.entity.MovimientoCaja;import org.springframework.data.jpa.repository.JpaRepository;import java.util.List;public interface MovimientoCajaRepository extends JpaRepository<MovimientoCaja,Long>{List<MovimientoCaja> findBySesionId(Long id);}

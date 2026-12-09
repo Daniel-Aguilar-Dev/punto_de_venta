@@ -1,0 +1,9 @@
+package mx.edu.utez.service_punto_de_venta.inventario.service;
+import mx.edu.utez.service_punto_de_venta.catalogo.entity.Producto;import mx.edu.utez.service_punto_de_venta.catalogo.repository.ProductoRepository;import mx.edu.utez.service_punto_de_venta.inventario.dto.AjusteInventarioDTO;import mx.edu.utez.service_punto_de_venta.inventario.entity.MovimientoInventario;import mx.edu.utez.service_punto_de_venta.inventario.repository.MovimientoInventarioRepository;import org.springframework.stereotype.Service;import org.springframework.transaction.annotation.Transactional;import java.math.BigDecimal;import java.util.List;
+@Service @Transactional public class InventarioService{
+ private final ProductoRepository productos;private final MovimientoInventarioRepository movimientos;
+ public InventarioService(ProductoRepository p,MovimientoInventarioRepository m){productos=p;movimientos=m;}
+ @Transactional(readOnly=true)public List<Producto> stock(){return productos.findAll();}
+ @Transactional(readOnly=true)public List<MovimientoInventario> history(Long id){return id==null?movimientos.findAll():movimientos.findByProductoIdOrderByFechaDesc(id);}
+ public MovimientoInventario adjust(AjusteInventarioDTO d){Producto p=productos.findById(d.getProductoId()).orElseThrow(()->new IllegalArgumentException("Producto no encontrado"));if(d.getCantidad().compareTo(BigDecimal.ZERO)==0)throw new IllegalArgumentException("La cantidad no puede ser cero");BigDecimal next=p.getExistencia().add(d.getCantidad());if(next.signum()<0)throw new IllegalStateException("El ajuste no puede dejar existencia negativa");p.setExistencia(next);productos.save(p);MovimientoInventario m=new MovimientoInventario();m.setProducto(p);m.setCantidad(d.getCantidad());m.setExistenciaResultante(next);m.setTipo("AJUSTE");m.setMotivo(d.getMotivo());return movimientos.save(m);}
+}

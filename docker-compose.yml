@@ -1,0 +1,33 @@
+services:
+  abarrotes-back:
+    container_name: abarrotes-backend
+    build:
+      context: ./service_punto_de_venta
+    environment:
+      DB_URL: ${DB_URL}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      PV_JWT_SECRET: ${PV_JWT_SECRET}
+      PV_ADMIN_USER: ${PV_ADMIN_USER}
+      PV_ADMIN_PASSWORD: ${PV_ADMIN_PASSWORD}
+      PV_DEMO_DATA_ENABLED: ${PV_DEMO_DATA_ENABLED}
+      PV_DEMO_EMPLOYEE_PASSWORD: ${PV_DEMO_EMPLOYEE_PASSWORD}
+    expose:
+      - "8090:8080"
+    networks:
+      - int-net
+    restart: unless-stopped
+
+  abarrotes-front:
+    container_name: abarrotes-frontend
+    build:
+      context: ./client_punto_de_venta
+    ports:
+      - "5174:80"
+    networks:
+      - int-net
+    restart: unless-stopped
+
+networks:
+  int-net:
+    external: true

@@ -1,0 +1,1 @@
+package mx.edu.utez.service_punto_de_venta.envases.repository;import mx.edu.utez.service_punto_de_venta.envases.entity.PrestamoEnvase;import org.springframework.data.jpa.repository.JpaRepository;public interface PrestamoEnvaseRepository extends JpaRepository<PrestamoEnvase,Long>{}

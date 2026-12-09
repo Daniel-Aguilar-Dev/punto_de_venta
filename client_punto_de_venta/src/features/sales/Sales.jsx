@@ -1,0 +1,15 @@
+import { useState } from 'react'
+import { get } from '../../services/api'
+import { Modal } from '../../components/ui'
+import { PageHead, Panel, DataTable, useLoad, SearchBox, Loading, ErrorBox, money, dateLabel, errText } from '../../app/shared'
+
+export function Sales({notify,user}) {
+ const admin=user?.rol==='ADMINISTRADOR'
+ const data=useLoad(()=>get(admin?'/ventas':'/ventas/mias'),[admin]),[search,setSearch]=useState(''),[detail,setDetail]=useState(null)
+ const rows=(data.data||[]).filter(v=>String(v.id).includes(search)||String(v.fecha).includes(search)).sort((a,b)=>new Date(b.fecha)-new Date(a.fecha)||Number(b.id)-Number(a.id))
+ async function view(v){try{setDetail(await get(admin?`/ventas/${v.id}`:`/ventas/mias/${v.id}`))}catch(e){notify(errText(e),'error')}}
+ const venta=detail?.venta||detail
+ const detalles=detail?.detalles||venta?.detalles||[]
+ const pagos=detail?.pagos||venta?.pagos||[]
+ return <><PageHead title={admin?"Ventas":"Mis ventas"} subtitle={admin?"Consulta las ventas registradas.":"Consulta las ventas que has registrado."} eyebrow="OPERACIÓN · VENTAS"/><Panel title={admin?"Historial de ventas":"Mis ventas"} caption={`${rows.length} operaciones`} action={<SearchBox value={search} onChange={setSearch} placeholder="Buscar por folio…"/>}>{data.loading?<Loading/>:data.error?<ErrorBox message={data.error} onRetry={data.reload}/>:<DataTable columns={[{key:'id',label:'FOLIO',render:v=><b className="mono">#V-{v.id}</b>},{key:'fecha',label:'FECHA',render:v=>dateLabel(v.fecha)},{...(admin?[{key:'usuario',label:'ATENDIÓ',render:v=>v.usuario?.nombre||v.usuario?.username||'—'}]:[])},{key:'total',label:'TOTAL',render:v=><b>{money(v.total)}</b>},{key:'acciones',label:'',render:v=><div className="row-actions"><button className="row-action-view" onClick={()=>view(v)}>Ver detalle</button></div>}]} rows={rows} emptyTitle="Sin ventas todavía" emptyDetail="Las ventas realizadas aparecerán aquí."/>}</Panel>{detail&&<Modal title={`Detalle de venta #${venta?.id||''}`} onClose={()=>setDetail(null)} wide><div className="sale-detail"><div className="sale-summary"><div><span>Fecha</span><b>{dateLabel(venta?.fecha)}</b></div><div><span>Atendió</span><b>{venta?.usuario?.nombre||venta?.usuario?.username||'—'}</b></div><div><span>Total</span><b>{money(venta?.total)}</b></div></div><h3>Productos</h3><DataTable columns={[{key:'producto',label:'PRODUCTO',render:d=>d.producto?.nombre||d.nombre||'—'},{key:'cantidad',label:'CANTIDAD',render:d=>d.cantidad??'—'},{key:'precioUnitario',label:'PRECIO',render:d=>money(d.precioUnitario??d.producto?.precioVenta)},{key:'subtotal',label:'IMPORTE',render:d=>money(d.subtotal??(Number(d.cantidad||0)*Number((d.precioUnitario??d.producto?.precioVenta??0))))}]} rows={detalles} emptyTitle="Sin productos"/>{pagos.length>0&&<><h3>Pago</h3><DataTable columns={[{key:'metodo',label:'MÉTODO',render:p=>p.metodo||'—'},{key:'fecha',label:'FECHA',render:p=>dateLabel(p.fecha)},{key:'monto',label:'TOTAL PAGADO',render:p=><b>{money(p.monto)}</b>}]} rows={pagos} emptyTitle="Sin pago registrado"/></>}</div></Modal>}</>
+}

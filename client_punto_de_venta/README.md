@@ -1,16 +1,37 @@
-# React + Vite
+# Punto de venta — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación React + Vite para operar el sistema de punto de venta conectado al backend Spring Boot de `../back_punto_venta`.
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 20.19+ (o 22.12+)
+- API Spring Boot en `http://localhost:8080`
+- MySQL configurado para la API
 
-## React Compiler
+## Inicio
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+El frontend abre en `http://localhost:5173`. La URL de la API se puede cambiar en `.env.local`:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```env
+VITE_API_URL=http://localhost:8080/api
+```
+
+## Módulos
+
+- Acceso JWT con renovación automática mediante refresh token
+- Resumen de operación y acciones rápidas
+- Punto de venta con búsqueda, carrito, métodos de pago y apertura de caja
+- Ventas, detalle y registro de pagos adicionales
+- Caja, apertura, movimientos y cortes
+- Catálogo de productos y categorías
+- Existencias, movimientos, ajustes y entradas de mercancía
+- Reportes de ventas, productos más vendidos e inventario
+- Usuarios y estados de acceso
+- Tipos de envase, préstamos y devoluciones
+
+El backend asigna el rol predeterminado al crear usuarios. Algunas secciones requieren rol de administrador según `SecurityConfig`.

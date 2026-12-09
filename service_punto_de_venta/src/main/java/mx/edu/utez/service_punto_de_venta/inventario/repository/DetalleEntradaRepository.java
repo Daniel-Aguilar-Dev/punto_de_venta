@@ -1,0 +1,1 @@
+package mx.edu.utez.service_punto_de_venta.inventario.repository;import mx.edu.utez.service_punto_de_venta.inventario.entity.DetalleEntrada;import org.springframework.data.jpa.repository.JpaRepository;import java.util.List;public interface DetalleEntradaRepository extends JpaRepository<DetalleEntrada,Long>{List<DetalleEntrada> findByEntradaId(Long id);}

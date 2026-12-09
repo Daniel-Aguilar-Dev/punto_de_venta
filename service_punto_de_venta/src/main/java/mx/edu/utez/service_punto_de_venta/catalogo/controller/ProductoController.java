@@ -6,7 +6,7 @@ import mx.edu.utez.service_punto_de_venta.catalogo.service.ProductoService;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
-@RestController @RequestMapping("/api/productos") @CrossOrigin(origins="http://localhost:5173")
+@RestController @RequestMapping("/api/productos")
 public class ProductoController {
     private final ProductoService service;public ProductoController(ProductoService s){service=s;}
     @PostMapping public ResponseEntity<Producto> create(@Valid @RequestBody ProductoDTO d){return ResponseEntity.status(HttpStatus.CREATED).body(service.save(null,d));}

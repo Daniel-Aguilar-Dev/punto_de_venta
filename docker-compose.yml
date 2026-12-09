@@ -1,3 +1,5 @@
+name: abarrotes_prod
+
 services:
   abarrotes-back:
     build:

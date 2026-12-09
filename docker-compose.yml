@@ -12,6 +12,7 @@ services:
       PV_ADMIN_PASSWORD: ${PV_ADMIN_PASSWORD}
       PV_DEMO_DATA_ENABLED: ${PV_DEMO_DATA_ENABLED}
       PV_DEMO_EMPLOYEE_PASSWORD: ${PV_DEMO_EMPLOYEE_PASSWORD}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,https://vassuo.duckdns.org}
     ports:
       - "8090:8080"
     networks:

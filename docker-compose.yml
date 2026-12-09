@@ -13,8 +13,8 @@ services:
       PV_ADMIN_PASSWORD: ${PV_ADMIN_PASSWORD}
       PV_DEMO_DATA_ENABLED: ${PV_DEMO_DATA_ENABLED}
       PV_DEMO_EMPLOYEE_PASSWORD: ${PV_DEMO_EMPLOYEE_PASSWORD}
-    expose:
-      - "8084"
+    ports:
+      - "8093:8080"
     networks:
       - int-net
     restart: unless-stopped
@@ -25,7 +25,7 @@ services:
       args:
         VITE_API_URL: ${VITE_API_URL}
     ports:
-      - "${CLIENT_PORT:-5174}:80"
+      - "5177:80"
     networks:
       - int-net
     restart: unless-stopped

@@ -1,3 +1,4 @@
+name: abarrotes_test
 services:
   abarrotes-back:
     build:

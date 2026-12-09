@@ -1,6 +1,5 @@
 services:
   abarrotes-back:
-    container_name: abarrotes-backend
     build:
       context: ./service_punto_de_venta
     environment:
@@ -13,17 +12,18 @@ services:
       PV_DEMO_DATA_ENABLED: ${PV_DEMO_DATA_ENABLED}
       PV_DEMO_EMPLOYEE_PASSWORD: ${PV_DEMO_EMPLOYEE_PASSWORD}
     expose:
-      - "8090:8080"
+      - "8084"
     networks:
       - int-net
     restart: unless-stopped
 
   abarrotes-front:
-    container_name: abarrotes-frontend
     build:
       context: ./client_punto_de_venta
+      args:
+        VITE_API_URL: ${VITE_API_URL}
     ports:
-      - "5174:80"
+      - "${CLIENT_PORT:-5174}:80"
     networks:
       - int-net
     restart: unless-stopped

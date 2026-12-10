@@ -1,7 +1,7 @@
-name: abarrotes_prod
-
+name: ${COMPOSE_PROJECT_NAME}
 services:
   abarrotes-back:
+    container_name: abarrotes-back-${ENVIRONMENT}
     build:
       context: ./service_punto_de_venta
     environment:
@@ -15,18 +15,19 @@ services:
       PV_DEMO_EMPLOYEE_PASSWORD: ${PV_DEMO_EMPLOYEE_PASSWORD}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,https://vassuo.duckdns.org}
     ports:
-      - "8093:8080"
+      - "${ENV_BACK_PORT}:8080"
     networks:
       - int-net
     restart: unless-stopped
 
   abarrotes-front:
+    container_name: abarrotes-front-${ENVIRONMENT}
     build:
       context: ./client_punto_de_venta
       args:
         VITE_API_URL: ${VITE_API_URL}
     ports:
-      - "5177:80"
+      - "${ENV_FRONT_PORT}:80"
     networks:
       - int-net
     restart: unless-stopped

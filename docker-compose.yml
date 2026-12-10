@@ -1,4 +1,4 @@
-name: abarrotes_test
+name: ${COMPOSE_PROJECT_NAME}
 services:
   abarrotes-back:
     container_name: abarrotes-back-${ENVIRONMENT}
